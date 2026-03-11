@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { PreferenceProvider } from "./context/HitungContext";
+import ThemeTitle from "./components/ThemeTitle";
+import ThemeToggleButton from "./components/ThemeToggleButton";
+import LanguageSelector from "./components/LanguageSelector";
+import PreferenceSummary from "./components/PreferenceSummary";
+import PreferencePreview from "./components/PreferencePreview";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <PreferenceProvider>
+      <div
+        style={{
+          maxWidth: "600px",
+          marginLeft: "10px",
+          marginRight: "10px",
+          padding: "24px",
+        }}
+      >
+        <h1>Aplikasi Preferensi (Context API)</h1>
+        <ThemeTitle />
+        <ThemeToggleButton />
+        <LanguageSelector />
+        <PreferenceSummary />
+        <PreferencePreview />
+      </div>
+    </PreferenceProvider>
   );
 }
-
 export default App;
